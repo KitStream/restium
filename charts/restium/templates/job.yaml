@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: restium
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  backoffLimit: {{ .Values.backoffLimit }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: restium
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: restium
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            {{- if .Values.flags.json }}
+            - "--json"
+            {{- end }}
+            {{- if .Values.flags.insecureTls }}
+            - "--insecure-tls"
+            {{- end }}
+            {{- if .Values.flags.sidecar }}
+            - "--sidecar"
+            {{- end }}
+            - "reconcile"
+            - "--spec"
+            - "/config/spec.yaml"
+          volumeMounts:
+            - name: spec
+              mountPath: /config
+              readOnly: true
+          {{- if .Values.secretName }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.secretName }}
+          {{- end }}
+      volumes:
+        - name: spec
+          configMap:
+            name: {{ .Release.Name }}-spec
+      restartPolicy: {{ .Values.restartPolicy }}

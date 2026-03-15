@@ -1,0 +1,71 @@
+# Netbird bootstrapping — create networks, routes, and access policies
+# Run: NETBIRD_TOKEN="your-token" restium reconcile --spec examples/netbird.yaml
+
+global:
+  base_url: https://api.netbird.io/api
+  auth:
+    type: bearer
+    token_env: NETBIRD_TOKEN
+
+resources:
+  - name: internal_network
+    endpoint: /networks
+    read_endpoint: /networks/internal
+    payload:
+      name: internal
+      description: Internal service network
+    outputs:
+      id: id
+
+  - name: monitoring_network
+    endpoint: /networks
+    read_endpoint: /networks/monitoring
+    payload:
+      name: monitoring
+      description: Monitoring and observability network
+    outputs:
+      id: id
+
+  - name: internal_route
+    endpoint: /routes
+    payload:
+      network_id: "${internal_network.output.id}"
+      peer: gateway-peer
+      network: 10.100.0.0/24
+      metric: 9999
+      masquerade: true
+      enabled: true
+      description: Route to internal services
+    depends_on:
+      - internal_network
+
+  - name: monitoring_route
+    endpoint: /routes
+    payload:
+      network_id: "${monitoring_network.output.id}"
+      peer: monitoring-peer
+      network: 10.200.0.0/24
+      metric: 9999
+      masquerade: true
+      enabled: true
+      description: Route to monitoring subnet
+    depends_on:
+      - monitoring_network
+
+  - name: monitoring_access_policy
+    endpoint: /policies
+    payload:
+      name: monitoring-access
+      description: Allow monitoring group to reach internal network
+      enabled: true
+      rules:
+        - name: allow-monitoring
+          sources:
+            - monitoring-group
+          destinations:
+            - "${internal_network.output.id}"
+          bidirectional: false
+          protocol: all
+          action: accept
+    depends_on:
+      - internal_network

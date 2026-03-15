@@ -15,12 +15,14 @@ jobs:
           fetch-depth: 0
       - name: Check for version bump
         id: version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           CURRENT=$(grep '^version' Cargo.toml | head -1 | sed 's/.*"\(.*\)"/\1/')
-          if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
             PREVIOUS="$CURRENT"
           else
-            PREVIOUS=$(git show ${{ github.event.before }}:Cargo.toml | grep '^version' | head -1 | sed 's/.*"\(.*\)"/\1/')
+            PREVIOUS=$(git show "$BEFORE_SHA":Cargo.toml | grep '^version' | head -1 | sed 's/.*"\(.*\)"/\1/')
           fi
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "previous=$PREVIOUS" >> "$GITHUB_OUTPUT"
