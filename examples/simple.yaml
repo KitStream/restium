@@ -1,0 +1,23 @@
+# Simple example — create two resources against a local API
+# Run: restium reconcile --spec examples/simple.yaml
+
+global:
+  base_url: http://localhost:8080/api
+
+resources:
+  - name: project
+    endpoint: /projects
+    read_endpoint: /projects/my-project
+    payload:
+      name: my-project
+      description: Example project created by Restium
+    outputs:
+      id: id
+
+  - name: environment
+    endpoint: /environments
+    payload:
+      name: staging
+      project_id: "${project.output.id}"
+    depends_on:
+      - project

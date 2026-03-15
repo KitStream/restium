@@ -1,0 +1,78 @@
+# generated: 2026-03-14
+# last_updated: 2026-03-15
+# project: restium
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: {project-root}/_bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-03-14
+last_updated: 2026-03-15
+project: restium
+project_key: NOKEY
+tracking_system: file-system
+story_location: "{project-root}/_bmad-output/implementation-artifacts"
+
+development_status:
+  # Epic 1: Declarative Spec & CLI Foundation
+  epic-1: done
+  1-1-project-scaffold-cli-skeleton: done
+  1-2-structured-logging-with-secret-redaction: done
+  1-3-yaml-spec-parsing-global-settings: done
+  1-4-spec-validation-validate-command: done
+  epic-1-retrospective: optional
+
+  # Epic 2: Secure API Connectivity
+  epic-2: done
+  2-1-http-client-tls-configuration: done
+  2-2-bearer-token-basic-auth-providers: done
+  2-3-api-key-authentication: done
+  2-4-oidc-client-credentials-authentication: done
+  2-5-mtls-client-certificate-authentication: done
+  epic-2-retrospective: optional
+
+  # Epic 3: Resource Reconciliation
+  epic-3: done
+  3-1-dependency-graph-topological-sort: done
+  3-2-state-discovery-diff-computation: done
+  3-3-resource-create-update-operations: done
+  3-4-output-extraction-reference-resolution: done
+  3-5-explicit-resource-deletion: done
+  3-6-reconcile-command-orchestration: done
+  epic-3-retrospective: optional
+
+  # Epic 4: Production Deployment & Distribution
+  epic-4: done
+  4-1-sidecar-mode: done
+  4-2-distroless-docker-image-cross-compilation: done
+  4-3-ci-cd-pipeline: done
+  4-4-documentation-examples: done
+  epic-4-retrospective: optional

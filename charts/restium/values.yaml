@@ -1,0 +1,24 @@
+image:
+  repository: ghcr.io/kitstream/restium
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Name of the K8s Secret containing auth credentials (env vars).
+# Set to "" to disable envFrom. The Secret must exist if specified.
+secretName: ""
+
+# Inline spec file content — mounted as /config/spec.yaml
+spec: |
+  global:
+    base_url: https://api.example.com
+  resources: []
+
+# Additional flags passed to restium
+flags:
+  json: false
+  insecureTls: false
+  sidecar: false
+
+# Job configuration
+backoffLimit: 1
+restartPolicy: Never
